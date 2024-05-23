@@ -22,7 +22,7 @@
 
 ---
 
-## Digiroad to OSM Transformation
+## [Digiroad to OSM Transformation](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Digiroad-to-OSM-transformation)
 - Steps to transform Digiroad data to OSM format
 - Tools and scripts used
 - Values changed from Digiroad to OSM
