@@ -8,7 +8,7 @@
 
 ---
 
-## Architecture
+## [Architecture](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Architecture)
 - Overview of the system's architecture
 - Key components and their roles
 - How components interact with eachother
