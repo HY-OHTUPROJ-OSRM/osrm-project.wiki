@@ -13,7 +13,7 @@ The polygons and routes user gives are sent to routing-api, where they are initi
 - User defines a new polygon area and gives it a type, which are sent to backend for storing them into SQL and validating them to be done properly.
 - Upon session start user receives the already existing polygons, which are drawn on the leaflet map and listed in their designated sidebar.
 
-Link to [rounting-front](https://github.com/HY-OHTUPROJ-OSRM/routing-front)
+Link to [routing-front](https://github.com/HY-OHTUPROJ-OSRM/routing-front)
 
 ## Routing-api
 
