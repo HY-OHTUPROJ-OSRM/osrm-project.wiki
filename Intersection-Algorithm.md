@@ -1,0 +1,73 @@
+# Intersection Algorithm
+
+The [Polygonal-Intersections](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections) repository contains an algorithm to determine which of the given line segments intersect any of the given polygons. The algorithm comes with a GUI application for testing, and a separate CLI that's to be called from [routing-api](https://github.com/HY-OHTUPROJ-OSRM/routing-api).
+
+## Build instructions
+### CLI
+1. If you're on Windows, install a build of GCC such as [MinGW-w64](https://www.mingw-w64.org/downloads/) and make sure the folder containing `g++` is in Path.
+
+2. Run `make cli`
+
+The program will be placed `bin/cli`.
+### GUI
+⚠️ **Note: Building the GUI application using the provided [Makefile](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/master/Makefile) is currently only supported on Windows.**
+
+The GUI can be built on Windows as follows:
+
+1. Install a build of GCC for Windows such as [MinGW-w64](https://www.mingw-w64.org/downloads/).
+
+2. Run `make gui_dirs`
+
+3. Place the C and C++ standard library binaries from the compiler in the `bin/gui` folder that was created.
+
+4. The GUI uses the [SFML](https://www.sfml-dev.org/) library. Unless the compiler you use is listed on the library's [download page](https://www.sfml-dev.org/download/sfml/2.6.1/), you will need to [build it from source](https://www.sfml-dev.org/tutorials/2.6/compile-with-cmake.php).
+
+5. Place the DLLs from SFML in `bin/gui` and add the `include` folder from the SFML zip file to Path.
+
+6. Make sure you have the folder containing `g++.exe` in Path.
+
+7. Run `make gui`. (If you don't want to do the previous step, you can also run `make gui CXX=[path to g++]/g++`.)
+
+The program will be placed in `bin/gui`.
+
+## CLI Usage
+
+Currently the program `Polygonal-Intersections` takes no command line arguments. Instead, the polygons and line segments are sent via standard input in the following format.
+
+### Input
+
+The header of the input contains the number of polygons and paths.
+
+| Offset | Size | Description |
+| ------ | ---- | ----------- |
+|   0x00 |    8 | Number of polygons |
+|   0x08 |    8 | Number of paths |
+|   0x10 |      | Polygon list |
+|        |      | Path list |
+
+Each polygon on the polygon list is given in the following format:
+
+| Offset | Size | Description |
+| ------ | ---- | ----------- |
+|   0x00 |    8 | Number of vertices |
+|   0x08 |      | Vertex list |
+
+Each vertex on the vertex list is represented as a pair of 64-bit signed integers.
+
+The path list immediately follows the polygon list. Each path on it is given in the following format:
+
+| Offset | Size | Description |
+| ------ | ---- | ----------- |
+|   0x00 |    8 | Number of vertices |
+|   0x08 |      | Vertex list |
+|        |      | Node ID list |
+
+The Node ID list immediately follows the vertex list, and each node ID on it is given as a 64-bit unsigned integer. Each vertex on the vertex list has a corresponding node ID on the node ID list at the same index.
+
+### Output
+
+The program sends its results to standard output. The output represents all of the given line segments that intersect the polygon. Each of those segments is only identified by the node IDs of its endpoints, not by their coordinates. The program sends all unordered node ID pairs that correspond to the line segments that intersect the polygon. **Note: Segments fully inside the polygon count as intersecting.** Once the program finishes successfully, all of those segments will have been sent.
+
+## Testing
+
+On Linux, run `./test.sh`. On Windows, run `make tests && bin/tests/test.exe`
