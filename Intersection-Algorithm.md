@@ -1,5 +1,3 @@
-# Intersection Algorithm
-
 The [Polygonal-Intersections](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections) repository contains an algorithm to determine which of the given line segments intersect any of the given polygons. The algorithm comes with a GUI application for testing, and a separate CLI that's to be called from [routing-api](https://github.com/HY-OHTUPROJ-OSRM/routing-api).
 
 ## Build instructions
