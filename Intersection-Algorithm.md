@@ -80,7 +80,11 @@ The algorithm to determine if a given point is inside a polygon is in the functi
 
 ### Checking if two line segments intersect
 
-[todo]
+The algorithm to determine if two line segments intersect is in the function [`find_intersection`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/6ee0b1567fb0402ae5a33e0cefb834e121fa7844/source/algorithm/line_segment.cpp#L4). It interprets the line segments as images of linear interpolation functions $l_{1}, l_{2}: [0, 1] \cap \mathbb{Q} \rightarrow \mathbb{Q}^{2}$. First the algorithm checks if the line segments are parallel by calculating the determinant of the $2 \times 2$ matrix whose columns are the direction vectors of the segments (this operation is also known as a "wedge product").   
+
+In the case where the line segments aren't parallel, it calculates the parameters $t_{1}$ and $t_{2}$ for the corresponding extended functions $\mathbb{Q} \rightarrow \mathbb{Q}^{2}$ at the intersection point and then checks if both parameters are within $[0, 1]$. If they are, the line segments intersect and the algorithm returns the parameter $t_{1}$ of the intersection point for the first line segment, i.e. the unique value for $t_{1}$ with which $l_{1}(t_{1})$ is on the second line segment. Otherwise they don't intersect, and the function returns [`std::nullopt`](https://en.cppreference.com/w/cpp/utility/optional/nullopt).
+
+If the line segments are parallel, the algorithm first checks if they are also collinear. If they are not, the don't intersect and [`std::nullopt`](https://en.cppreference.com/w/cpp/utility/optional/nullopt) is returned. If they are collinear and overlap with each other, the algorithm returns the smallest possible value for the parameter $t_{1}$ with which $l_{1}(t_{1})$ is on the second line segment.
 
 ### Handling node IDs
 
