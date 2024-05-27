@@ -84,9 +84,13 @@ The algorithm to determine if two line segments intersect is in the function [`f
 
 In the case where the line segments aren't parallel, it calculates the parameters $t_{1}$ and $t_{2}$ for the corresponding extended functions $\mathbb{Q} \rightarrow \mathbb{Q}^{2}$ at the intersection point and then checks if both parameters are within $[0, 1]$. If they are, the line segments intersect and the algorithm returns the parameter $t_{1}$ of the intersection point for the first line segment, i.e. the unique value for $t_{1}$ with which $l_{1}(t_{1})$ is on the second line segment. Otherwise they don't intersect, and the function returns [`std::nullopt`](https://en.cppreference.com/w/cpp/utility/optional/nullopt).
 
-If the line segments are parallel, the algorithm first checks if they are also collinear. If they are not, the don't intersect and [`std::nullopt`](https://en.cppreference.com/w/cpp/utility/optional/nullopt) is returned. If they are collinear and overlap with each other, the algorithm returns the smallest possible value for the parameter $t_{1}$ with which $l_{1}(t_{1})$ is on the second line segment.
+If the line segments are parallel, the algorithm checks if they are also collinear. If they are collinear and overlap with each other, the algorithm returns the smallest possible value for the parameter $t_{1}$ with which $l_{1}(t_{1})$ is on the second line segment.  Otherwise they don't intersect and [`std::nullopt`](https://en.cppreference.com/w/cpp/utility/optional/nullopt) is returned.
 
 ### Handling node IDs
+
+The [`NodeAwarePolygonalChain`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/6ee0b1567fb0402ae5a33e0cefb834e121fa7844/source/cli/main.cpp#L34) struct is a simple wrapper around the [`PolygonalChain`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/6ee0b1567fb0402ae5a33e0cefb834e121fa7844/source/algorithm/polygon.h#L60) struct that stores node IDs corresponding to its vertices. In the [`main`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/6ee0b1567fb0402ae5a33e0cefb834e121fa7844/source/cli/main.cpp#L45) function of the CLI, each polygonal chain is stored as an instance of it and the [`PolygonalChain::for_each_intersecting_segment`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/6ee0b1567fb0402ae5a33e0cefb834e121fa7844/source/algorithm/polygon.h#L72) function is called for them with a lambda that writes the node IDs of each intersecting segment to standard output.
+
+## Time complexity
 
 [todo]
 
