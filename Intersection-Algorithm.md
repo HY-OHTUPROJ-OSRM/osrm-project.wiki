@@ -69,3 +69,27 @@ The program sends its results to standard output. The output represents all of t
 ## Testing
 
 On Linux, run `./test.sh`. On Windows, run `make tests && bin/tests/test.exe`
+
+## Algorithm
+
+The main algorithm is contained in the function [`PolygonalChain::for_each_intersecting_segment`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/6ee0b1567fb0402ae5a33e0cefb834e121fa7844/source/algorithm/polygon.h#L72). It iterates all line segments of the polygonal chain that intersect with the given multipolygon and calls the given function `f` with their IDs. The algorithm first checks if the starting point of the chain is inside the multipolygon and sets the `inside` variable accordingly. Then it checks for intersections between each segment of the chain and the multipolygon. When a segment crosses the edge at least once, the algorithm checks if its end point is inside the multipolygon and updates the `inside` variable. On each iteration, if the segment crosses the edge or it's completely inside the polygon, the function `f` is called with its ID.
+
+### Checking if a point is inside a polygon
+
+[todo]
+
+### Checking if two line segments intersect
+
+[todo]
+
+### Handling node IDs
+
+[todo]
+
+## Maximum values for coordinates
+
+[todo]
+
+## Potential improvements
+
+[todo]
