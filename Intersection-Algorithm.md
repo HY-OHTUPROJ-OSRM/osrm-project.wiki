@@ -76,7 +76,7 @@ The main algorithm is contained in the function [`PolygonalChain::for_each_inter
 
 ### Checking if a point is inside a polygon
 
-[todo]
+The algorithm to determine if a given point is inside a polygon is in the function [`Polygon::contains`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/6ee0b1567fb0402ae5a33e0cefb834e121fa7844/source/algorithm/polygon.cpp#L3). It casts a ray vertically downwards from the point and counts the number of times the ray crosses from one side of the polygon to the other modulo 2. If that number is even, the point is considered the be outside of the polygon, and otherwise it's considered to be inside. Some special cases are handled to ensure that points on the edge of the polygon are considered inside, and vertical edges overlapping with the ray are handled properly. There is a short description of this algorithm [on Wikipedia](https://en.wikipedia.org/wiki/Point_in_polygon#Ray_casting_algorithm). 
 
 ### Checking if two line segments intersect
 
