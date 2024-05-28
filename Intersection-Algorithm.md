@@ -50,7 +50,7 @@ Each polygon on the polygon list is given in the following format:
 |   0x00 |    8 | Number of vertices |
 |   0x08 |      | Vertex list |
 
-Each vertex on the vertex list is represented as a pair of 64-bit signed integers.
+Each vertex on the vertex list is represented as a pair of 32-bit signed integers.
 
 The path list immediately follows the polygon list. Each path on it is given in the following format:
 
@@ -98,9 +98,9 @@ The [`NodeAwarePolygonalChain`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-In
 
 The time complexity of the algorithm is $O(nm)$ where $n$ is the total number of vertices in the polygonal chains and $m$ is the total number of vertices in the polygons.
 
-## Maximum values for coordinates
+## Minimum and maximum values for coordinates
 
-[todo]
+Each coordinate of a vertex needs to be within $[1-2^{30}, 2^{30}-1]$.
 
 ## Potential improvements
 
