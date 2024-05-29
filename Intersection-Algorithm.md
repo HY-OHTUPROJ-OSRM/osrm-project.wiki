@@ -112,12 +112,21 @@ The [`NodeAwarePolygonalChain`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-In
 
 ### Time complexity
 
-The time complexity of the algorithm is $O(nm)$ where $n$ is the total number of vertices in the polygonal chains and $m$ is the total number of vertices in the polygons.
+The time complexity of the current algorithm is $O(nm)$ where $n$ is the total number of vertices in the polygonal chains and $m$ is the total number of vertices in the polygons. However, this can probably be improved in the future.
+
+### Existing algorithms to look into
+
+The following algorithms calculate all $k$ intersections of $n$ line segments:
+* [Bentley–Ottmann](https://ieeexplore.ieee.org/document/1675432): $O((n+k)\log n)$
+* [Chazelle](http://akira.ruc.dk/~keld/teaching/algoritmedesign_f03/Artikler/12/Chazelle92.pdf): $O(n \log n+k)$
+* [Balaban](https://dl.acm.org/doi/pdf/10.1145/220279.220302): $O(n \log n+k)$
+
+There is also the [Shamos–Hoey algorithm](http://euro.ecom.cmu.edu/people/faculty/mshamos/1976GeometricIntersection.pdf) that determines if at least one intersection exists in $O(n log n)$ time. Perhaps a modified version of one of these algorithms could be used to improve the time complexity of the current algorithm?
 
 ## Minimum and maximum values for coordinates
 
-Each coordinate of a vertex needs to be within $[1-2^{30}, 2^{30}-1]$.
+Each coordinate of a vertex needs to be within $[1-2^{30}, 2^{30}-1]$. Otherwise integer overflow may occur, and the results may not be correct. Currently the coordinates aren't validated, but this will most likely change in the future. Another option would be receiving all coordinates in floating point and then scaling and rounding them so that the one with the largest absolute value maps to $\pm(2^{30}-1)$.
 
-## Potential improvements
+## Self-intersecting polygons
 
-[todo]
+If a polygon intersects itself, the notions of "inside" and "outside" become ambiguous. The current algorithm uses the [even-odd rule](https://en.wikipedia.org/wiki/Even%E2%80%93odd_rule) to decide this. It would also be possible to require all polygons to be [simple](https://en.wikipedia.org/wiki/Simple_polygon) and validate them before running the algorithm.
