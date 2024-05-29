@@ -28,6 +28,22 @@ The GUI can be built on Windows as follows:
 
 The program will be placed in `bin/gui`.
 
+## Testing
+
+The following commands related to tests are supported:
+
+* `make tests`: Builds the unit tests.
+
+* `make run_tests`: Builds and runs the unit tests.
+
+* `make coverage.info`: Builds and runs the unit tests and generates a machine-readable coverage report using LCOV.
+
+* `make cov`: Builds and runs the unit tests and generates a coverage report in HTML. The report can be viewed by opening `htmlcov/index.html` in a browser.
+
+* `make gcovr`: Builds and runs the unit tests and generates a coverage report using Gcovr instead of LCOV. Unlike the report generated with LCOV, this report contains branch coverage information. However, not every branch detected is actually relevant. The report can be viewed by opening `gcovr/coverage.html` in a browser.
+
+The coverage report from the latest commit in the repository is on [Codecov](https://app.codecov.io/gh/HY-OHTUPROJ-OSRM/Polygonal-Intersections/).
+
 ## CLI Usage
 
 Currently the program `Polygonal-Intersections` takes no command line arguments. Instead, the polygons and line segments are sent via standard input in the following format.
@@ -65,10 +81,6 @@ The Node ID list immediately follows the vertex list, and each node ID on it is 
 ### Output
 
 The program sends its results to standard output. The output represents all of the given line segments that intersect the polygon. Each of those segments is only identified by the node IDs of its endpoints, not by their coordinates. The program sends all unordered node ID pairs that correspond to the line segments that intersect the polygon. **Note: Segments fully inside the polygon count as intersecting.** Once the program finishes successfully, all of those segments will have been sent.
-
-## Testing
-
-On Linux, run `./test.sh`. On Windows, run `make tests && bin/tests/test.exe`
 
 ## Algorithm
 
