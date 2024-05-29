@@ -1,4 +1,4 @@
-The [Polygonal-Intersections](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections) repository contains an algorithm to determine which of the given line segments intersect any of the given polygons. The algorithm comes with a GUI application for testing, and a separate CLI that's to be called from [routing-api](https://github.com/HY-OHTUPROJ-OSRM/routing-api).
+The [Polygonal-Intersections](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections) repository contains an algorithm to determine which of the given line segments intersect any of the given polygons. Its purpose is to determine which road segments are blocked by a polygonal obstacle so that those segments can be given to OSRM as dynamic traffic data. The algorithm comes with a GUI application for testing as well as a separate CLI that's to be called from [routing-api](https://github.com/HY-OHTUPROJ-OSRM/routing-api).
 
 ## Build instructions
 ### CLI
@@ -130,3 +130,7 @@ Each coordinate of a vertex needs to be within $[1-2^{30}, 2^{30}-1]$. Otherwise
 ## Self-intersecting polygons
 
 If a polygon intersects itself, the notions of "inside" and "outside" become ambiguous. The current algorithm uses the [even-odd rule](https://en.wikipedia.org/wiki/Even%E2%80%93odd_rule) to decide this. It would also be possible to require all polygons to be [simple](https://en.wikipedia.org/wiki/Simple_polygon) and validate them before running the algorithm.
+
+## Polygons that don't totally block the roads they cover
+
+Currently, the algorithm only determines which line segments intersect any of the given polygons. This allows those segments to be excluded from routing completely, but one may also want to define areas where traffic is merely slower than normal. Cases like this could be handled by giving each polygon in the input a speed value and outputting the updated speed for every line segment affected. **Note: If a line segment intersects a polygon with a non-zero speed only partially, the new average speed for the line segment would need to be calculated based on the lengths of the intersecting parts.**
