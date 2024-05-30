@@ -19,7 +19,7 @@ Link to [routing-front](https://github.com/HY-OHTUPROJ-OSRM/routing-front)
 
 Routing-api is the central component in the software, which receives data from frontend, and handles storing it into the Postgres database, or calls for OSRM-backend for generating a route between 2 points. Routing-api sends the received route back to frontend upon completion. Routing-api also makes sure that OSRM-back's traffic components data is updated accordingly to defined polygon in Postgres. This way the roads inside defined polygons are given an extremely slow speed, making the routing algorithm inside OSRM-back avoid them at all cost.
 
-Routing-api also contains the C++ executable for finding roads inside given polygon. Road data is stored inside the postgres database, which is initially taken from road.osm file inside static container Vol.
+Routing-api also contains the C++ executable for finding roads inside given polygon. Road data is stored inside the postgres database, which consists of the output of the command `osm2pgsql --slim` with [route-data.osm](https://github.com/HY-OHTUPROJ-OSRM/routing-api/blob/main/route-data.osm) (converted from Digiroad) as input, with the addition of a `zones` table containing the polygon geometry. The schema is currently defined in the script [create_database.sh](https://github.com/HY-OHTUPROJ-OSRM/routing-api/blob/main/create_database.sh). The polygon table uses the WGS 84 Web Mercator projection (SRID 3857) matching the Digiroad material.
 
 Link to [Routing-api](https://github.com/HY-OHTUPROJ-OSRM/routing-api)
 ## OSRM-BACK
