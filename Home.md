@@ -15,11 +15,12 @@
 
 ---
 
-## [Intersection Algorithms](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Intersection-Algorithm)
-- Description of algorithms used for intersections
-- How location of roads inside polygon obstacles is done
-- Mathematical principles used in algorithms
-
+## [Intersection Algorithm](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Intersection-Algorithm)
+- How to build the algorithm
+- How to test the algorithm
+- Binary formats for input and output data
+- How the algorithm works
+- How the algorithm could be improved
 ---
 
 ## [Digiroad to OSM Transformation](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Digiroad-to-OSM-transformation)
