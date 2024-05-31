@@ -5,7 +5,9 @@
 - blahblah
 
 ## Frontend (OSRM-FRONT)
--The part of software that user interacts with. Makes the operation of software easy by allowing the user to define new polygons, see their created polygons and make a new route between 2 points on map taking into account the forbidden routes in given polygon areas. Map functionalities are based on leaflet library, which makes the visualization of routes and polygons easy. The frontend is done in React, making it possible to create polygons and routes on a one page principle.
+-The part of software that user interacts with. Makes the operation of software easy by allowing the user to define new polygons, see their created polygons and make a new route between 2 points on map taking into account the forbidden routes in given polygon areas. Map functionalities are based on react-leaflet library, which makes the visualization of routes and polygons easy. The frontend is done in React, making it possible to create polygons and routes on a one page principle. 
+
+The structure of the frontend consists of 2 sidebars, and a form for routing as well as their respective map applications, which display the existing polygons, start and endpoint, as well as route between them. Polygonlist sidebar can be used to display the info on existing polygons, and a easy to use delete button to remove no longer needed polygons. In the other sidebar exists the polygon adding form. value name and type must be manually set, but the coordinates can be automatically filled by drawing a desired shape polygon on the map, after which the needed information on it is automatically added to the form. When all data fulfills the needed validations, the submit button become clickable, and user can now store their new polygon to the backend.
 
 The polygons and routes user gives are sent to routing-api, where they are initially received from on session start. The interactions between frontend and backend are:
 - User asks for a route between 2 points
