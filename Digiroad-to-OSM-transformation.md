@@ -1,11 +1,11 @@
-Transformation of Digiroad K data to an osrm-compatible OSM file
+Transformation of Digiroad K data to an OSRM-compatible OSM file
 ===========================================================================
 
 What you need
 -------------
 
 - [The conversion tool](https://github.com/HY-OHTUPROJ-OSRM/digiroad2osm)
-- [The digiroad geopackage](https://ava.vaylapilvi.fi/ava/Tie/Digiroad/Aineistojulkaisut)
+- [The Digiroad geopackage](https://ava.vaylapilvi.fi/ava/Tie/Digiroad/Aineistojulkaisut)
 
 Instructions
 ------------
