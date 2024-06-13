@@ -1,6 +1,3 @@
-Transformation of Digiroad K data to an OSRM-compatible OSM file
-===========================================================================
-
 What you need
 -------------
 
