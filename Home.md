@@ -3,6 +3,7 @@
 ## Table of Contents
 - [Getting Started](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Getting-Started)
 - [Architecture](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Architecture)
+- [Project Organization](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Project-Organization)
 - [Intersection Algorithms](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Intersection-Algorithm)
 - [Digiroad to OSM Transformation](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Digiroad-to-OSM-transformation)
 
