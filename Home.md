@@ -1,4 +1,8 @@
-# Dynamic routing obstacles for OSRM
+## Overview
+
+An application based on [OSRM](https://github.com/Project-OSRM) for drawing roadblocks and traffic zones on a map and dynamically recalculate roads speeds without costly recalculation of the entire routing data.
+
+This repository (`osrm-project`) contains mainly documentation and the deployment config for the application. The application itself consists of multiple repositories, which are explained in [Architecture](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Architecture).
 
 ## Table of Contents
 - [Getting Started](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Getting-Started)
