@@ -1,10 +1,10 @@
-# Dynamic Obstacle in OSRM
+# Dynamic routing obstacles for OSRM
 
 ## Table of Contents
-- [Architecture](#architecture)
-- [Intersection Algorithms](#intersection-algorithms)
-- [Digiroad to OSM Transformation](#digiroad-to-osm-transformation)
-- [SQL Functionalities](#sql-functionalities)
+- [Getting Started](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Getting-Started)
+- [Architecture](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Architecture)
+- [Intersection Algorithms](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Intersection-Algorithm)
+- [Digiroad to OSM Transformation](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Digiroad-to-OSM-transformation)
 
 ---
 
@@ -27,12 +27,5 @@
 - Steps to transform Digiroad data to OSM format
 - Tools and scripts used
 - Values changed from Digiroad to OSM
-
----
-
-## SQL Functionalities
-- SQL queries for managing dynamic obstacles
-- Database schema and design considerations
-
 
 ---
