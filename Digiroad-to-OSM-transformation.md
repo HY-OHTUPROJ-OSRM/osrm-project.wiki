@@ -14,7 +14,7 @@ version 5.1.0 or higher (it can be built with an older version, but it won't run
 which in turn depends on a recent version of [libgeos](https://libgeos.org/).
 While writing this, neither are in the Cubbli repository,
 so they have to be built from source or obtained another way.
-I'm working on it.
+The dependency on libspatialite 5.1.0 comes specifically from the SQL function `ST_ReducePrecision`.
 
 Technical overview
 ------------------
