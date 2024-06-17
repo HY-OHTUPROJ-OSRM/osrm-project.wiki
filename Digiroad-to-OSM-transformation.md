@@ -1,42 +1,59 @@
 What you need
 -------------
 
-- [The conversion tool](https://github.com/HY-OHTUPROJ-OSRM/digiroad2osm)
+- [The conversion tool](https://github.com/HY-OHTUPROJ-OSRM/dr2osm)
 - [The Digiroad geopackage](https://ava.vaylapilvi.fi/ava/Tie/Digiroad/Aineistojulkaisut)
 
 Instructions
 ------------
 
-Follow the build instructions in the README of the conversion tool.
-Note, that the tool currently depends on
-[libspatialite](https://www.gaia-gis.it/fossil/libspatialite/index)
-version 5.1.0 or higher (it can be built with an older version, but it won't run to completion),
-which in turn depends on a recent version of [libgeos](https://libgeos.org/).
-While writing this, neither are in the Cubbli repository,
-so they have to be built from source or obtained another way.
-The dependency on libspatialite 5.1.0 comes specifically from the SQL function `ST_ReducePrecision`.
+The dependencies for building the tool are libsqlite3 and libproj,
+both of which are available in the Cubbli repo in the packages libsqlite3-dev and libproj-dev respectively.
+
+The tool is built using the `build.sh` script.
+Other than for debugging purposes, it should be given the argument `release` to enable compiler optimizations and disable assertions,
+i.e. `./build.sh release`.
+The resulting binary `dr2osm` should be executed with two arguments,
+the first being the path to the source geopackage file and the second the one to the destination OSM file.
+
+At the moment, the output is is always in the OSM XML format,
+resulting in a very large file when converting the data of entire Finland.
+To get a more manageably sized file,
+the XML can be converted to the OSM PBF format,
+for example by using the `osmconvert` tool available on Cubbli in the package osmctools.
+By giving dr2osm `-` as the second argument,
+its output can be piped directly into osmconvert followingly:
+
+	dr2osm <input> - | osmconvert --out-pbf -o=<output> -
 
 Technical overview
 ------------------
 
-The conversion tool is implemented as an SQL script
-([digiroad2osm.sql](https://github.com/HY-OHTUPROJ-OSRM/digiroad2osm/blob/master/digiroad2osm.sql)),
-which is executed using libsqlite3 by the main program written in C.
-This is because the geopackage format is implemented as a database schema on top of the sqlite file format.
-The script first combines the way and speed limit data of the source into a routing table,
-then creates a nodes table with all the unique points in the way geometries
-and finally queries all the nodes followed by all the ways with references to the nodes they consist of.
-The output of these final queries is then written out in OSM format by the main program.
+The entry point and main bulk of the program live in the file `dr2osm.c`.
+After intialization the program is split roughly into two steps:
 
-The entry point and most OS-specific code of the main program is in
-[main.c](https://github.com/HY-OHTUPROJ-OSRM/digiroad2osm/blob/master/main.c),
-while the bulk of the actual functionality is in
-[digiroad2osm.c](https://github.com/HY-OHTUPROJ-OSRM/digiroad2osm/blob/master/digiroad2osm.c).
-This separation is intended to ease potentially porting the program to Windows or so.
+The first step is to query the link and speed limit data from the geopackage file using sqlite.
+The geometry data is parsed, snapped to an integer grid and inserted one node at a time into an associative array
+(implemented as a quadrant tree).
+If a node does not have the same location as a previously seen node, it is assigned a unique ID and written out.
+Otherwise it will use the ID of the previously seen node and not be output again.
+In either case the node ID is added to the list of node IDs for the current link.
+After the nodes for a particular link have been processed, the link itself is assigned an ID and its other metadata is processed.
+The link ID followed by the list of node IDs and other data is then buffered to be written out later.
+
+The second step is to simply write out the buffered link data for all the links as XML.
+
+Memory allocation and buffering functionality is in the separate file `buffer.c`.
+The program's memory management consists of reserving two large address ranges,
+one each for the node and link buffers,
+and committing memory to them as it is needed.
+The lifetime of both buffers is the entire runtime of the program,
+so no memory can be leaked and separate free calls are not necessary.
 
 Potential improvements
 ----------------------
 
-- Support writing the output in PBF format for a smaller output file size.
-- Eliminate the hard dependency on spatialite 5.1.0 OR statically link and distribute the binary.
-- Rewrite the program and make it simpler. Focusing so much on SQL may not have served its purpose.
+- Support directly outputting a PBF file to avoid passing several gigabytes of XML data between programs.
+- Multithreading of node buffering. This accounts for around half of the program's runtime,
+  but it is unclear exactly how much it can be sped up this way and whether or not it is worth the added complexity.
+  Try it.
