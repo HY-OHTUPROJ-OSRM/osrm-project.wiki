@@ -8,7 +8,7 @@ Instructions
 ------------
 
 The dependencies for building the tool are libsqlite3 and libproj,
-both of which are available in the Cubbli repo in the packages libsqlite3-dev and libproj-dev respectively.
+both of which are available in the Cubbli package repository in the packages libsqlite3-dev and libproj-dev respectively.
 
 The tool is built using the `build.sh` script.
 Other than for debugging purposes, it should be given the argument `release` to enable compiler optimizations and disable assertions,
