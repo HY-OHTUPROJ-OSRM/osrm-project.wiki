@@ -1,7 +1,6 @@
 ## Definition of Done
 
-- User stories work on OpenShift as described
-- Documentation is up-to-date
+- User stories work locally
 - All tests pass on the code deployed to OpenShift
 
 ## Branching Strategy
