@@ -32,16 +32,31 @@ Technical overview
 The entry point and main bulk of the program live in the file `dr2osm.c`.
 After intialization the program is split roughly into two steps:
 
-The first step is to query the link and speed limit data from the geopackage file using sqlite.
+The first step is to query the way and speed limit data from the geopackage file using sqlite.
 The geometry data is parsed, snapped to an integer grid and inserted one node at a time into an associative array
 (implemented as a quadrant tree).
 If a node does not have the same location as a previously seen node, it is assigned a unique ID and written out.
 Otherwise it will use the ID of the previously seen node and not be output again.
-In either case the node ID is added to the list of node IDs for the current link.
-After the nodes for a particular link have been processed, the link itself is assigned an ID and its other metadata is processed.
-The link ID followed by the list of node IDs and other data is then buffered to be written out later.
+In either case the node ID is added to the list of node IDs for the current way.
+After the nodes for a particular way have been processed, the way itself is assigned an ID and its other metadata is processed.
+The way ID followed by the list of node IDs and other data is then buffered to be written out later.
 
-The second step is to simply write out the buffered link data for all the links as XML.
+The second step is to simply write out the buffered way data for all the links as XML.
+The up-to-date format in which ways are buffered can be seen in the part of the code where they are output.
+At the time of writing, the format is roughly following:
+
+	int way_id
+	int... node_ids
+	int highway
+	int route
+	int oneway
+	int maxspeed
+	string name
+	int... additional_tags
+
+`node_ids` and `additional_tags` are both sequences of ints terminated by a zero.
+`way_id`, `maxspeed` and `name` are output as-is,
+while `highway`, `route`, `oneway` and each element of `additional_tags` are all indices into the global array `osm_strings`.
 
 Memory allocation and buffering functionality is in the separate file `buffer.c`.
 The program's memory management consists of reserving two large address ranges,
@@ -57,3 +72,6 @@ Potential improvements
 - Multithreading of node buffering. This accounts for around half of the program's runtime,
   but it is unclear exactly how much it can be sped up this way and whether or not it is worth the added complexity.
   Try it.
+- Apart from the IDs, the values buffered in the way buffer require nowhere near the entire int number range.
+  There is potential to reduce buffer usage by for example packing multiple into a single int.
+  The `additional_tags` field could be stored as either a bit field or a string.
