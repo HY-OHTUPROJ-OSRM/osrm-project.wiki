@@ -17,9 +17,8 @@ The [Polygonal-Intersections](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Inte
 
 The roadblocks and routes the user gives are sent to [routing-api](https://github.com/HY-OHTUPROJ-OSRM/routing-api), where they were also received from at the start of the session. The interactions between the front end and the API are:
 - The front end asks for a list of all polygons, and the API sends it
-- The front end asks to add new polygons, and the API replies with a status code
-- The front end asks to modify existing polygons, and the API replies with a status code
-- The front end asks to delete polygons, and the API replies with a status code
+- The front end sends a list of added and deleted polygons, and the API replies with a status code
+  - When modifying a polygon, the old polygon is deleted and the new one is added
 - The front end asks route between two points, and the API send it
 
 The API is the central component of the software. When the user adds, modifies or deletes polygons, it makes the appropriate changes to the PostGIS database and calls `osrm-contract` (a part of osrm-backend) to update traffic data for the affected road segments. When adding or modifying polygons, it finds those segments using the [intersection algorithm](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Intersection-Algorithm). When the front end asks for a route between two points, it forwards the query to `osrm-routed` (the HTTP interface of osrm-backend) and replies with the route data received from it.
