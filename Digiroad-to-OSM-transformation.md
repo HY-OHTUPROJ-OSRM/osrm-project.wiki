@@ -9,11 +9,13 @@ Instructions
 
 The dependencies for building the tool are libsqlite3 and libproj,
 both of which are available in the Cubbli package repository in the packages libsqlite3-dev and libproj-dev respectively.
+On Windows the script `install_dependencies.bat` can be used to automatically install the dependencies via
+[OSGeo4W](https://trac.osgeo.org/osgeo4w).
 
-The tool is built using the `build.sh` script.
+The tool is built using the `build.sh` script (`build.bat` on Windows).
 Other than for debugging purposes, it should be given the argument `release` to enable compiler optimizations and disable assertions,
 i.e. `./build.sh release`.
-The resulting binary `dr2osm` should be executed with two arguments,
+The resulting binary `dr2osm` (`dr2osm.exe`) should be executed with two arguments,
 the first being the path to the source geopackage file and the second the one to the destination OSM file.
 
 At the moment, the output is is always in the OSM XML format,
