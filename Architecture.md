@@ -1,4 +1,4 @@
-![image](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/assets/117186747/e030b619-2cb6-425a-8171-61b4e6c8530d)
+![image](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/blob/master/doc/architecture_finale.png)
 
 ## Front end
 
