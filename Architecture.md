@@ -28,7 +28,13 @@ The services folder contains all functions related to calculating certain condit
 The utils folder is the smallest of folders and only contains some helper functionalities for dispatching to slices outside of react components, and config file for back-end url
 
 ## OSRM
-[osrm-backend](https://github.com/Project-OSRM/osrm-backend) serves as the main routing engine. Since it supports blocking certain road segments using its `osrm-contract` tool, no changes needed to be done to the actual routing algorithm. When calling `osrm-contract`, blocked road segments are given as pairs of IDs for their vertices.
+[osrm-backend](https://github.com/Project-OSRM/osrm-backend) serves as the main routing engine. Since it supports blocking certain road segments using its `osrm-contract` tool, no changes are needed to be done to the actual routing algorithm. When calling `osrm-contract`, blocked road segments are given as pairs of IDs for their vertices.
+
+To change weights of road segments for the purposes of routing while osrm-routed is running, the routing-api re-runs osrm-contract with --segment-speed-file and a csv file with segment speeds as documented in the above link, followed by executing osrm-datastore in order to update the routing data in osrm-routed shared memory segment. In order for this to work, osrm-routed must be run with --shared-memory and --algorithm ch.
+
+Setting edge_speed_in_km_h in the segment speed file to 0 completely prevents osrm from routing through a road segment. This is how roadblocks are implemented in routing-api.
+
+See OSRM project's documentation of the traffic feature [here](https://github.com/Project-OSRM/osrm-backend/wiki/Traffic) for more info.
 
 ## Polygonal-Intersections
 
