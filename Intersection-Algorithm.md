@@ -1,4 +1,4 @@
-The [Polygonal-Intersections](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections) repository contains an algorithm to determine which of the given line segments intersect any of the given polygons. Its purpose is to determine which road segments are blocked by a polygonal obstacle so that those segments can be given to OSRM as dynamic traffic data. The algorithm comes with a GUI application for testing as well as a separate CLI that's to be called from [routing-api](https://github.com/HY-OHTUPROJ-OSRM/routing-api).
+The [Polygonal-Intersections](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections) repository contains an algorithm to calculate new speeds for road segments given a set of *roadblocks* and *speed zones*. The affected segments and their new speed values can then be given to OSRM as dynamic traffic data. The algorithm comes with a GUI application for testing as well as a separate CLI that's to be called from [routing-api](https://github.com/HY-OHTUPROJ-OSRM/routing-api).
 
 ## Build instructions
 ### CLI
@@ -50,7 +50,7 @@ The coverage report from the latest commit in the repository is on [Codecov](htt
 
 ## CLI Usage
 
-Currently the program `Polygonal-Intersections` takes no command line arguments. Instead, the polygons and line segments are sent via standard input in the following format.
+The program `Polygonal-Intersections-CLI` takes no command line arguments. Instead, the polygons and line segments are sent via standard input in the following format.
 
 ### Input
 
@@ -58,33 +58,69 @@ The header of the input contains the number of polygons and paths.
 
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
-|   0x00 |    8 | Number of polygons |
-|   0x08 |    8 | Number of paths |
-|   0x10 |      | Polygon list |
-|        |      | Path list |
+|   0x00 |    8 | Number of roadblock polygons |
+|   0x08 |    8 | Number of roadblock polygonal chains |
+|   0x10 |    8 | Number of speed zones |
+|   0x18 |    8 | Number of paths |
+|   0x20 |      | List of roadblock polygons |
+|        |      | List of roadblock polygonal chains |
+|        |      | List of speed zones |
+|        |      | List of paths |
 
-Each polygon on the polygon list is given in the following format:
-
-| Offset | Size | Description |
-| ------ | ---- | ----------- |
-|   0x00 |    8 | Number of vertices |
-|   0x08 |      | Vertex list |
-
-Each vertex on the vertex list is represented as a pair of 32-bit signed integers.
-
-The path list immediately follows the polygon list. Each path on it is given in the following format:
+Each roadblock (both polygons and polygonal chains) on the corresponding lists are given in the following format:
 
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
 |   0x00 |    8 | Number of vertices |
 |   0x08 |      | Vertex list |
-|        |      | Node ID list |
 
-The Node ID list immediately follows the vertex list, and each node ID on it is given as a 64-bit unsigned integer. Each vertex on the vertex list has a corresponding node ID on the node ID list at the same index.
+Each vertex on the vertex list is represented as a pair of 32-bit signed integers. The list of polygonal chain roadblocks immediately follows the list of polygon roadblocks without any padding in between. The latter is immediately followed by the list of speed zones. Each speed zone on that list is in given in the following format:
+
+| Offset | Size | Description |
+| ------ | ---- | ----------- |
+|   0x00 |    1 | Type |
+|   0x01 |    8 | Effect value |
+|   0x09 |    8 | Number of vertices |
+|   0x11 |      | Vertex list |
+
+The effect value is a 64-bit floating point number. The following speed zone types are supported:
+
+| Speed zone type | Name     | Description |
+| --------------- | -------- | ----------- |
+|               0 | Offset   | The effect value is added to the speed |
+|               1 | Factor   | The speed is multiplied by the effect value |
+|               2 | Cap      | If the speed is higher than the effect value, it gets replaced with it |
+|           3-255 | Constant | The speed will be replaced with the effect value |
+
+The path list immediately follows the list of speed zones. Each path on it is given in the following format:
+
+| Offset | Size | Description |
+| ------ | ---- | ----------- |
+|   0x00 |    2 | Original speed |
+|   0x02 |    8 | Number of vertices |
+|   0x0A |      | Node list |
+
+The original speed of the path is given as an unsigned 16-bit integer. Each node on the node list is given in the following format:
+
+| Offset | Size | Description |
+| ------ | ---- | ----------- |
+|   0x00 |    8 | node ID |
+|   0x08 |    4 | x-coordinate |
+|   0x0C |    4 | y-coordinate |
+
+The node ID is an unsigned 64-bit integer. It's used to identify nodes in the output. Like before, coordinates are 32-bit signed integers.
 
 ### Output
 
-The program sends its results to standard output. The output represents all of the given line segments that intersect the polygon. Each of those segments is only identified by the node IDs of its endpoints, not by their coordinates. The program sends all unordered node ID pairs that correspond to the line segments that intersect the polygon. **Note: Segments fully inside the polygon count as intersecting.** Once the program finishes successfully, all of those segments will have been sent.
+The program sends its results to standard output. The output represents all of the given line segments whose speeds are affected by the roadblocks and speed zones. Each of those segments is only identified by the node IDs of its endpoints, not by their coordinates. Each affected segment is sent in the following format:
+
+| Offset | Size | Description |
+| ------ | ---- | ----------- |
+|   0x00 |    8 | start node ID |
+|   0x08 |    8 | end node ID |
+|   0x08 |    8 | new speed |
+
+Once the program finishes successfully, all of the affected segments will have been sent. The node IDs in each segment are in the same order that they were in the input. The new speed is given as a 64-bit floating point number.
 
 ## Algorithm
 
