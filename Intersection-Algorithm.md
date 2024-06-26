@@ -130,27 +130,31 @@ The main algorithm is contained in the function [`TrafficZones::for_each_interse
 
 ### Checking if a point is inside a polygon
 
-The algorithm to determine if a given point is inside a polygon is in the function [`Polygon::contains`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/278b5696dd0e81c289b65828327663c11b9cb507/source/algorithm/polygon.cpp#L3). It casts a ray vertically downwards from the point and counts the number of times it crosses from one side of the polygon to the other modulo 2. If that number is even, the point is considered the be outside of the polygon, and otherwise it's considered to be inside. Some special cases are handled to ensure that points on the edge of the polygon are considered inside, and vertical edges overlapping with the ray are handled properly. There is a short description of this algorithm [on Wikipedia](https://en.wikipedia.org/wiki/Point_in_polygon#Ray_casting_algorithm). Checking if a point is inside a multipolygon is as simple as checking if it's inside any of the polygons it consists of, as shown in [`MultiPolygon::contains`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/278b5696dd0e81c289b65828327663c11b9cb507/source/algorithm/polygon.cpp#L69).
+The algorithm to determine if a given point is inside a polygon is in the function [`Polygon::contains`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/37df7c7d074dbb6aba2e9c78798d5bc790e229cd/source/algorithm/polygon.cpp#L3). It casts a ray vertically downwards from the point and counts the number of times it crosses from one side of the polygon to the other modulo 2. If that number is even, the point is considered the be outside of the polygon, and otherwise it's considered to be inside. Some special cases are handled to ensure that points on the edge of the polygon are considered inside, and vertical edges overlapping with the ray are handled properly. There is a short description of this algorithm [on Wikipedia](https://en.wikipedia.org/wiki/Point_in_polygon#Ray_casting_algorithm).
+
+### The directional limit of the point-in-polygon function
+
+The function [`Polygon::limit_of_contains`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/37df7c7d074dbb6aba2e9c78798d5bc790e229cd/source/algorithm/polygon.cpp#L42) computes the directional limit of [`Polygon::contains`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/37df7c7d074dbb6aba2e9c78798d5bc790e229cd/source/algorithm/polygon.cpp#L3) along a given vector. In other words, it returns `true` if every neighborhood of the point contains another point in the given direction, and `false` otherwise. It's implement similarly to [`Polygon::contains`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/37df7c7d074dbb6aba2e9c78798d5bc790e229cd/source/algorithm/polygon.cpp#L3), but the direction of the ray is the direction of the given vector and the edge cases are different.
 
 ### Checking if two line segments intersect
 
-The algorithm to determine if two line segments intersect is in the function [`find_intersection`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/278b5696dd0e81c289b65828327663c11b9cb507/source/algorithm/line_segment.cpp#L4). It interprets the line segments as images of linear interpolation functions $l_{1}, l_{2}: [0, 1] \cap \mathbb{Q} \rightarrow \mathbb{Q}^{2}$. First the algorithm checks if the line segments are parallel by calculating the determinant of the $2 \times 2$ matrix whose columns are the direction vectors of the segments (this operation is also known as a "wedge product").   
+The algorithm to determine if two line segments intersect is in the function [`find_intersection`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/37df7c7d074dbb6aba2e9c78798d5bc790e229cd/source/algorithm/line_segment.cpp#L7). It interprets the line segments as images of linear interpolation functions $l_{1}, l_{2}: [0, 1] \cap \mathbb{Q} \rightarrow \mathbb{Q}^{2}$. First the algorithm checks if the line segments are parallel by calculating the determinant of the $2 \times 2$ matrix whose columns are the direction vectors of the segments (this operation is also known as a "wedge product").   
 
 In the case where the line segments aren't parallel, it calculates the parameters $t_{1}$ and $t_{2}$ for the corresponding extended functions $\mathbb{Q} \rightarrow \mathbb{Q}^{2}$ at the intersection point and then checks if both parameters are within $[0, 1]$. If they are, the line segments intersect and the algorithm returns the parameter $t_{1}$ of the intersection point for the first line segment, i.e. the unique value for $t_{1}$ with which $l_{1}(t_{1})$ is on the second line segment. Otherwise they don't intersect, and the function returns [`std::nullopt`](https://en.cppreference.com/w/cpp/utility/optional/nullopt).
 
-If the line segments are parallel, the algorithm checks if they are also collinear. If they are collinear and overlap with each other, the algorithm returns the smallest possible value for the parameter $t_{1}$ with which $l_{1}(t_{1})$ is on the second line segment.  Otherwise they don't intersect and [`std::nullopt`](https://en.cppreference.com/w/cpp/utility/optional/nullopt) is returned.
+If the line segments are parallel, the algorithm checks if they are also collinear. If they are collinear and overlap with each other, the algorithm returns an interval of all possible values for $t_{1}$ with which $l_{1}(t_{1})$ is on the second line segment.  Otherwise they don't intersect and [`std::nullopt`](https://en.cppreference.com/w/cpp/utility/optional/nullopt) is returned.
 
-### Checking if a line segment intersects with the edge of a multipolygon
+### Finding the parts of a line segment that are inside different speed zones
 
-The [`MultiPolygon::edge_intersects`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/278b5696dd0e81c289b65828327663c11b9cb507/source/algorithm/polygon.cpp#L78) function iterates all edge segments of the multipolygon and checks if any of them intersects with the line segment using the [`find_intersection`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/278b5696dd0e81c289b65828327663c11b9cb507/source/algorithm/line_segment.cpp#L4) function.
+[TODO]
 
-### Handling node IDs
+### Calculating the new average speed for a line segment based on speed zones
 
-The [`NodeAwarePolygonalChain`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/278b5696dd0e81c289b65828327663c11b9cb507/source/cli/main.cpp#L34) struct is a simple wrapper around the [`PolygonalChain`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/278b5696dd0e81c289b65828327663c11b9cb507/source/algorithm/polygon.h#L60) struct that stores node IDs corresponding to its vertices. In the [`main`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/278b5696dd0e81c289b65828327663c11b9cb507/source/cli/main.cpp#L45) function of the CLI, each polygonal chain is stored as an instance of it and the [`PolygonalChain::for_each_intersecting_segment`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/278b5696dd0e81c289b65828327663c11b9cb507/source/algorithm/polygon.h#L72) function is called for them with a lambda that writes the node IDs of each intersecting segment to standard output.
+[TODO]
 
 ### Time complexity
 
-The time complexity of the current algorithm is $O(nm)$ where $n$ is the total number of vertices in the polygonal chains and $m$ is the total number of vertices in the polygons. However, this can probably be improved in the future.
+Excluding logarithmic factors, the time complexity of the current algorithm is $O(nm)$ where $n$ is the total number of nodes in the paths and $m$ is the total number of vertices in the roadblocks and speed zones. However, it might be possible to improve this in the future.
 
 ### Existing algorithms to look into
 
@@ -163,12 +167,8 @@ There is also the [Shamos–Hoey algorithm](http://euro.ecom.cmu.edu/people/facu
 
 ## Minimum and maximum values for coordinates
 
-Each coordinate of a vertex needs to be within $[1-2^{30}, 2^{30}-1]$. Otherwise integer overflow may occur, and the results may not be correct. Currently the coordinates aren't validated, but this will most likely change in the future. Another option would be receiving all coordinates in floating point and then scaling and rounding them so that the one with the largest absolute value maps to $\pm(2^{30}-1)$.
+Each coordinate of a vertex needs to be within $[1-2^{30}, 2^{30}-1]$. Otherwise integer overflow may occur, and the results may not be correct. Currently the coordinates aren't validated, but this could change in the future. Another option would be receiving all coordinates in floating point and then scaling and rounding them so that the one with the largest absolute value maps to $\pm(2^{30}-1)$.
 
 ## Self-intersecting polygons
 
 If a polygon intersects itself, the notions of "inside" and "outside" become ambiguous. The current algorithm uses the [even-odd rule](https://en.wikipedia.org/wiki/Even%E2%80%93odd_rule) to decide this. It would also be possible to require all polygons to be [simple](https://en.wikipedia.org/wiki/Simple_polygon) and validate them before running the algorithm.
-
-## Polygons that don't totally block the roads they cover
-
-Currently, the algorithm only determines which line segments intersect any of the given polygons. This allows those segments to be excluded from routing completely, but one may also want to define areas where traffic is merely slower than normal. Cases like this could be handled by giving each polygon in the input a speed value and outputting the updated speed for every line segment affected. **Note: If a line segment intersects a polygon with a non-zero speed only partially, the new average speed for the line segment would need to be calculated based on the lengths of the intersecting parts.**
