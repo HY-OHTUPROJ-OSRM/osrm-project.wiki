@@ -9,13 +9,13 @@ This repository (`osrm-project`) contains mainly documentation and the deploymen
   - Overview of the system's architecture
   - Key components and their roles
   - How components interact with eachother
-- [Digiroad to OSM Transformation](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Digiroad-to-OSM-transformation)
+- [Digiroad to OSM transformation](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Digiroad-to-OSM-transformation)
   - Steps to transform Digiroad data to OSM format
   - Tools and scripts used
   - Values changed from Digiroad to OSM
 - [Getting Started](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Getting-Started)
   - Setting up a local development environment
-- [Intersection Algorithms](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Intersection-Algorithm)
+- [Intersection Algorithm](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Intersection-Algorithm)
   - How to build the algorithm
   - How to test the algorithm
   - Binary formats for input and output data
