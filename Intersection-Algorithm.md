@@ -50,7 +50,7 @@ The coverage report from the latest commit in the repository is on [Codecov](htt
 
 ## CLI Usage
 
-The program `Polygonal-Intersections-CLI` takes no command line arguments. Instead, the polygons and line segments are sent via standard input in the following format.
+The program `Polygonal-Intersections-CLI` takes no command line arguments. Instead, the roadblocks, speed zones and line segments are sent via standard input in the following format.
 
 ### Input
 
@@ -90,7 +90,7 @@ The effect value is a 64-bit floating point number. The following speed zone typ
 |               0 | Offset   | The effect value is added to the speed |
 |               1 | Factor   | The speed is multiplied by the effect value |
 |               2 | Cap      | If the speed is higher than the effect value, it gets replaced with it |
-|           3-255 | Constant | The speed will be replaced with the effect value |
+|           3-255 | Constant | The speed is replaced with the effect value |
 
 The path list immediately follows the list of speed zones. Each path on it is given in the following format:
 
@@ -118,13 +118,15 @@ The program sends its results to standard output. The output represents all of t
 | ------ | ---- | ----------- |
 |   0x00 |    8 | start node ID |
 |   0x08 |    8 | end node ID |
-|   0x08 |    8 | new speed |
+|   0x10 |    8 | new speed |
 
 Once the program finishes successfully, all of the affected segments will have been sent. The node IDs in each segment are in the same order that they were in the input. The new speed is given as a 64-bit floating point number.
 
 ## Algorithm
 
-The main algorithm is contained in the function [`PolygonalChain::for_each_intersecting_segment`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/278b5696dd0e81c289b65828327663c11b9cb507/source/algorithm/polygon.h#L72). It iterates all line segments of the polygonal chain that intersect with the given multipolygon and calls the given function `f` with their IDs. The algorithm first checks if the starting point of the chain is inside the multipolygon and sets the `inside` variable accordingly. Then it checks for intersections between each segment of the chain and the multipolygon. When a segment crosses the edge at least once, the algorithm checks if its end point is inside the multipolygon and updates the `inside` variable. On each iteration, if the segment crosses the edge or it's completely inside the polygon, the function `f` is called with its ID.
+The main algorithm is contained in the function [`TrafficZones::for_each_intersecting_segment`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/37df7c7d074dbb6aba2e9c78798d5bc790e229cd/source/algorithm/traffic.h#L30). It's called for a single path at once, and it receives its nodes by calling the `read_node` parameter. For each segment in the path whose speed is affected by the roadblocks and speed zones, it calls the `write_segment` parameter. This way the segments are written to standard output as soon as they're calculated, and that calculation begins as soon as the segments are read.
+
+ The algorithm first checks if the starting point of the path is inside a roadblock polygon sets the `in_roadblock` variable accordingly. Then it iterates all segments of the chain. On each iteration, it first checks if the segment is blocked by a roadblock, before calculating the more expensive average speed given by the speed zones. It uses the `in_roadblock` variable to keep track of whether the current node is inside a roadblock polygon or not.
 
 ### Checking if a point is inside a polygon
 
