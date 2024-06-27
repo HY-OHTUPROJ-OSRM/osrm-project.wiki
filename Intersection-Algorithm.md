@@ -146,11 +146,11 @@ If the line segments are parallel, the algorithm checks if they are also colline
 
 ### Finding the parts of a line segment that are inside different speed zones
 
-[TODO]
+The [`IntervalMap::insert_at_intersections`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/37df7c7d074dbb6aba2e9c78798d5bc790e229cd/source/algorithm/interval_map.cpp#L37) function finds all intersections between a line segment and a polygon as parameters to the line segment and inserts them to the [`IntervalMap`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/37df7c7d074dbb6aba2e9c78798d5bc790e229cd/source/algorithm/interval_map.h#L7) data structure which maps intervals of rational numbers to speed zones.
 
 ### Calculating the new average speed for a line segment based on speed zones
 
-[TODO]
+The [`LineSegment::new_average_speed`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/37df7c7d074dbb6aba2e9c78798d5bc790e229cd/source/algorithm/traffic.cpp#L29) function calculates the new average speed for a line segment given its original speed and a collection of speed zones. It calls [`IntervalMap::insert_at_intersections`](https://github.com/HY-OHTUPROJ-OSRM/Polygonal-Intersections/blob/37df7c7d074dbb6aba2e9c78798d5bc790e229cd/source/algorithm/interval_map.cpp#L37) repeatedly to insert the intersections with each speed zone to the same interval map. The intersections with the zone that would give the lowest speed to the segment are inserted last. This makes it so that when two or more speed zones overlap, the lowest speed given by them is used at each point.
 
 ### Time complexity
 
