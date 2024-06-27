@@ -24,3 +24,7 @@ This repository (`osrm-project`) contains mainly documentation and the deploymen
 - [Project Organization](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Project-Organization)
   - Definition of Done
   - Branching Strategy
+
+- [Routing-api http interface](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/routing%E2%80%90api-http-interface)
+  - what different routes can be used to operate software without frontend
+  - what type of data should be given in request and what is the response data
