@@ -24,8 +24,8 @@ This repository (`osrm-project`) contains mainly documentation and the deploymen
   - Setting up a local development environment
 
 - [HTTP Interface for routing-api](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/routing%E2%80%90api-http-interface)
-  - what different routes can be used to operate software without frontend
-  - what type of data should be given in request and what is the response data
+  - Available routes and their descriptions
+  - Request and response data formats
 
 - [Intersection Algorithm](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Intersection-Algorithm)
   - How to build the algorithm
