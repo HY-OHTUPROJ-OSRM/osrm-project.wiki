@@ -15,11 +15,11 @@ All routes should begin with the base url where routing-api is currently running
 **Response Example:**
 ```json
 {
-"status":"processing",
-"progress":{
-"percentage":60,
-"estimate":"2024-06-27T13:32:20.729Z"
-   }
+  "status": "processing",
+  "progress": {
+    "percentage": 60,
+    "estimate": "2024-06-27T13:32:20.729Z"
+  }
 }
 ```
 ### 2. `/zones/diff`
