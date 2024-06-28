@@ -66,6 +66,8 @@ Beware of the difference between `effectValue` and `effect_value`, and even bett
 }
 ```
 
+---
+
 ### `/zones/diff`
 
 **Method:** `POST`
@@ -108,6 +110,8 @@ Beware of the difference between `effectValue` and `effect_value`, and even bett
 }
 ```
 
+---
+
 ### `/status`
 
 **Method:** `GET`
@@ -145,6 +149,8 @@ data: {"status":"completed","progress":{"percentage":100,"estimate":"2024-06-28T
 
 ```
 
+---
+
 ### `/route`
 
 **Method:** `GET`
@@ -153,6 +159,8 @@ data: {"status":"completed","progress":{"percentage":100,"estimate":"2024-06-28T
 
 This fetches a route between two points. This route will be affected by the zones created by requests to `/zones/diff`.
 
+---
+
 ### `/tile`
 
 **Method:** `GET`
@@ -160,6 +168,8 @@ This fetches a route between two points. This route will be affected by the zone
 **Description:** A proxy for the corresponding endpoint in [osrm-backend](https://github.com/Project-OSRM/osrm-backend). See their [documentation](https://github.com/Project-OSRM/osrm-backend/blob/master/docs/http.md#tile-service) for reference.
 
 Returns vector tiles of the road network which osrm-backend uses for routing. The speed values of the road segments are affected by requests to `/zones/diff`.
+
+---
 
 ### `/segments`
 
