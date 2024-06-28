@@ -23,7 +23,7 @@ This repository (`osrm-project`) contains mainly documentation and the deploymen
 - [Getting Started](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Getting-Started)
   - Setting up a local development environment
 
-- [HTTP Interface for routing-api](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/routing%E2%80%90api-http-interface)
+- [HTTP Interface for routing-api](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/HTTP-Interface-for-routing%E2%80%90api)
   - Available routes and their descriptions
   - Request and response data formats
 
