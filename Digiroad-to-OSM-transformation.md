@@ -4,6 +4,31 @@ What you need
 - [The conversion tool](https://github.com/HY-OHTUPROJ-OSRM/dr2osm)
 - [The Digiroad geopackage](https://ava.vaylapilvi.fi/ava/Tie/Digiroad/Aineistojulkaisut)
 
+Getting iceroad data:
+---------------------
+
+If you want iceroads (optional), you will need to download the [Maastotietokanta GeoPackage](https://asiointi.maanmittauslaitos.fi/karttapaikka/tiedostopalvelu/maastotietokanta?lang=fi) and extract the iceroads from the road layer.
+
+This can be done in [QGIS](https://www.qgis.org/en/site/) as follows:
+
+- Load the Maastotietokanta GeoPackage file in QGIS.
+
+- Add the `tieviiva` table as a layer from the GeoPackage.
+
+- With the `tieviiva` layer selected, click `Select Features Using an Expression` (Ctrl+F3).
+
+- Write `kohdeluokka=12312` in the expression editor and click `Select Features`.
+
+- Right click on the `tieviiva` layer and click `Export->Save Selected Features As...`.
+
+- In the dialog that opens, select where to save your output GeoPackage file with the `...` button.
+
+- Enter `iceroads` as the layer name in the dialog. (otherwise dr2osm will not find the layer!)
+
+- Click `OK`.
+
+With the iceroads extracted as a GeoPackage file, now you can combine them with the Digiroad data with the `--mml-iceroads <ice-road-path>` switch as described in the dr2osm [README](https://github.com/HY-OHTUPROJ-OSRM/dr2osm/blob/master/README).
+
 Instructions
 ------------
 
