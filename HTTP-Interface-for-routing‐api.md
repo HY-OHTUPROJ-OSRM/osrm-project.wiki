@@ -1,51 +1,101 @@
 
-## Overview
-This documentation provides details about the available HTTP routes for routing-api. These routes facilitate status updates, polygon additions/deletions, and route requests.
+## Preface
 
-All routes should begin with the base url where routing-api is currently running
+This documentation provides details about the available HTTP endpoints in routing-api. These routes facilitate zone additions/deletions, road processing status updates and more.
+
+Beware of the difference between `effectValue` and `effect_value`, and even better, fix it if possible.
 
 ## Routes
 
-### 1. `/status`
-
-**Description:** Sends status update of road speed change happening in traffic component. Responds with status, progress: percentage and estimate, where percentage informs how far along the process it currently is and estimate returns the expected time of completion.
+### `/zones`
 
 **Method:** `GET`
 
-**Response Example:**
+**Description:** Returns all zones which that currently modify road speeds as a [GeoJSON](https://datatracker.ietf.org/doc/html/rfc7946) `FeatureCollection`.
+
+**Example response data:**
+
 ```json
 {
-  "status": "processing",
-  "progress": {
-    "percentage": 60,
-    "estimate": "2024-06-27T13:32:20.729Z"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [25.108741, 60.208046],
+            [25.108097, 60.207555],
+            [25.114301, 60.206052],
+            [25.114794, 60.206745],
+            [25.108741, 60.208046]
+          ]
+        ]
+      },
+      "properties": {
+        "id": 64,
+        "type": "constant",
+        "effect_value": 5,
+        "name": "Työmaa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [24.89436, 60.162182],
+            [24.894875, 60.161435],
+            [24.901199, 60.161455],
+            [24.89861, 60.163015],
+            [24.89436, 60.162182]
+          ]
+        ]
+      },
+      "properties": {
+        "id": 68,
+        "type": "roadblock",
+        "effect_value": null,
+        "name": "Onnettomuus"
+      }
+    },
+    ...
+    ]
 }
 ```
-### 2. `/zones/diff`
 
-**Description:** Takes as payload data a json object data, which contains objects added, with geojson data for polygon to be added / modified and another object `deleted`, which contains a list of polygon ids to be deleted. if a polygon is modified its id is also sent in `deleted` and it will be deleted and replaced on backend.
-
+### `/zones/diff`
 
 **Method:** `POST`
 
+**Description:** Takes the payload as a JSON object, which contains an array of zones to add as [GeoJSON](https://datatracker.ietf.org/doc/html/rfc7946) features called `added` and an array of zone ids to delete called `deleted`. Modifying a zone is done by deleting the old zone and adding the modified zone as a new zone. Sending a request to this route causes the roads inside the zones to be blocked in routing, which may take from seconds to minutes depending on dataset size and machine speed.
 
-**Request data**
+**Example request data:**
+
 ```json
-data:
 {
   "added": [
     {
       "type": "Feature",
       "geometry": {
         "type": "Polygon",
-        "coordinates": [...]
+        "coordinates": [
+          [
+            [24.89436, 60.162182],
+            [24.894875, 60.161435],
+            [24.901199, 60.161455],
+            [24.89861, 60.163015],
+            [24.89436, 60.162182]
+          ]
+        ]
       },
       "properties": {
-         id: 1,
-         type: "roadblock",
-         name: "Blocked area,
-         effectValue: 10
+         "id": 1,
+         "type": "roadblock",
+         "name": "Blocked area",
+         "effectValue": 10
       }
     },
     ...
@@ -56,103 +106,99 @@ data:
     ...
   ]
 }
-````
-**Response Example:**
-  status 201
+```
 
-### 3. `/route`
+### `/status`
 
-**Description:** Route http should also be given the parameters of the route to be fetched, which will be requested from osrm-back. the entire route should be of form:
+**Method:** `GET`
 
- `route/v1/driving/${coordinates}?overview=false&alternatives=true&steps=true&geometries=geojson`
+**Description:** Establishes a [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events) connection, which receives status updates of the road speed update process (i.e. the process started by a request to `/zones/diff`).
 
-where coordinates should be transformed from:
-
-start position: lat: 60.16644607513787, long: 24.930124282836918
-
-destination position: 60.16845321362492, long: 24.939050674438477
-
-to a new form of:
-24.930124282836918,60.16644607513787;24.939050674438477,60.16845321362492
-where the startposition and end position coordinates are given longtitude first separated from latitude with a comma, and both position separated with a ";".
-
-**Method:** `POST`
-
-
-**Response Example:**
-```json
+**Event schema:**
+```ts
 {
-  "code": "Ok",
-  "routes": [
-    {
-      "weight_name": "routability",
-      "weight": 227.7,
-      "duration": 227.7,
-      "distance": 1947.4,
-      "legs": [
-        {
-          "summary": "Mäkelänkatu, Sturenkatu",
-          "weight": 227.7,
-          "duration": 227.7,
-          "distance": 1947.4,
-          "steps": [
-            {
-              "mode": "driving",
-              "driving_side": "right",
-              "name": "Isonniitynkatu",
-              "distance": 44.2,
-              "duration": 4,
-              "geometry": {
-                "coordinates": [
-                  [24.941, 60.168],
-                  [24.942, 60.169],
-                  [24.943, 60.170]
-                ],
-                "type": "LineString"
-              },
-              "intersections": [
-                {
-                  "out": 0,
-                  "entry": [true],
-                  "bearings": [279]
-                }
-              ],
-              "maneuver": {
-                "bearing_after": 279,
-                "bearing_before": 0,
-                "modifier": "right",
-                "type": "turn"
-              },
-              "weight": 4
-            },
-            {...},
-            {...},
-         
-
-          ]
-        }
-      ...
-      ]
-    }
-  ],
-  "waypoints": [
-    {
-      "hint": "TgABgPoqAYALAAAAHAAAALkBAAAMAAAAH_ZRQXr09EErSpZDd-dYQQsAAAAcAAAAuQEAAAwAAACcAAAAfKZ8AbmelgMAp3wBYKCWAwoAbxHdBSYi",
-      "distance": 47.693402843,
-      "name": "Isonniitynkatu"
-    },
-    {
-      "hint": "NTsBgP___38FAAAAFgAAAAAAAAB8AAAAWsvOQBDXjEEAAAAAN6AJQwUAAAAWAAAAAAAAAHwAAACcAAAAReJ8AV-PlgOr4HwBYY-WAwAATwvdBSYi",
-      "distance": 22.758156882,
-      "name": "Hämeentie"
-    }
-  ]
+  "status": "none" | "processing" | "completed",
+  "progress": {
+    "percentage": Number (0-100)
+    "estimate": ISO 8601 timestring | undefined
+  }
 }
-````
+```
 
-From the response a route that can be displayed on map can be extracted by combining each routes all coordinates from 
+**Example event stream:**
 
-routes.legs.geometry.coordinates
+```
+data: {"status":"none","progress":{"percentage":0}}
 
-/route can return 2 possible routes, if there are 2 different options with similar durations
+data: {"status":"processing","progress":{"percentage":0,"estimate":"2024-06-28T20:01:09.575Z"}}
 
+data: {"status":"processing","progress":{"percentage":10,"estimate":"2024-06-28T20:01:09.575Z"}}
+
+data: {"status":"processing","progress":{"percentage":20,"estimate":"2024-06-28T20:01:09.575Z"}}
+
+...
+
+data: {"status":"processing","progress":{"percentage":90,"estimate":"2024-06-28T20:01:09.575Z"}}
+
+data: {"status":"completed","progress":{"percentage":100,"estimate":"2024-06-28T20:01:09.575Z"}}
+
+
+```
+
+### `/route`
+
+**Method:** `GET`
+
+**Description:** A proxy for the corresponding endpoint in [osrm-backend](https://github.com/Project-OSRM/osrm-backend). See their [documentation](https://github.com/Project-OSRM/osrm-backend/blob/master/docs/http.md#route-service) for reference.
+
+This fetches a route between two points. This route will be affected by the zones created by requests to `/zones/diff`.
+
+### `/tile`
+
+**Method:** `GET`
+
+**Description:** A proxy for the corresponding endpoint in [osrm-backend](https://github.com/Project-OSRM/osrm-backend). See their [documentation](https://github.com/Project-OSRM/osrm-backend/blob/master/docs/http.md#tile-service) for reference.
+
+Returns vector tiles of the road network which osrm-backend uses for routing. The speed values of the road segments are affected by requests to `/zones/diff`.
+
+### `/segments`
+
+**Method:** `GET`
+
+**Description:** Return all currently blocked segments in a detailed format.
+
+**Example response data:**
+
+```json
+[
+  {
+    "start": {
+      "id": "378265",
+      "lat": 60.2086783,
+      "lon": 24.9417179
+    },
+    "end": {
+      "id": "378266",
+      "lat": 60.2091056,
+      "lon": 24.9414745
+    },
+    "originalSpeed": 30,
+    "currentSpeed": 0
+  },
+  {
+    "start": {
+      "id": "378424",
+      "lat": 60.2067288,
+      "lon": 24.9678996
+    },
+    "end": {
+      "id": "378425",
+      "lat": 60.2073081,
+      "lon": 24.9681886
+    },
+    "originalSpeed": 30,
+    "currentSpeed": 0
+  },
+  ...
+]
+```
