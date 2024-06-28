@@ -9,6 +9,9 @@ This repository (`osrm-project`) contains mainly documentation and the deploymen
   - Overview of the system's architecture
   - Key components and their roles
   - How components interact with eachother
+- [Deployment](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Deployment)
+  - Deployment of the application to OpenShift
+  - Changing the route dataset in OpenShift
 - [Digiroad to OSM transformation](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Digiroad-to-OSM-transformation)
   - Steps to transform Digiroad data to OSM format
   - Tools and scripts used
