@@ -28,7 +28,7 @@ its output can be piped directly into osmconvert followingly:
 
 	dr2osm <input> - | osmconvert --out-pbf -o=<output> -
 
-See the README file for further information.
+See the [README](https://github.com/HY-OHTUPROJ-OSRM/dr2osm/blob/master/README) file for further information.
 
 Technical overview
 ------------------
