@@ -28,4 +28,18 @@ See the [OpenShift Documentation](https://docs.openshift.com/container-platform/
 oc login
 ```
 
-todo
+using the appropriate arguments for your cluster.
+
+- Create/update the application described in osrm-project.yaml with the following command in the `deployment` folder of this repository:
+
+```sh
+oc process -f osrm-project.yaml -p POSTGRES_PASSWORD=<password> | oc apply -f -
+```
+
+Create a Postgres password of your choosing. The password to be chosen doesn't necessarily matter much as the Postgres pod is not exposed to the internet, but you might want to do that at some point for debugging, by creating a Route to the pod.
+
+### Changing the map dataset in OpenShift
+
+The Docker image for routing-api comes with a limited region of Finland for easier testing.
+
+If you want to use a different dataset, that doesn't come with the image, like the entire Finland dataset, you will need to create a [PersistentVolumeClaim](https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/persistent-volume-claim-v1/), upload the dataset file to it, mount the PersistentVolumeClaim to the routing-api Pod before startup and start with the environment variable `ROUTE_DATA_PATH` in the routing-api Pod set to the mounted path of the dataset file.
