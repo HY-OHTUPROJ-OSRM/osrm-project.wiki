@@ -40,6 +40,8 @@ Create a Postgres password of your choosing. The password to be chosen doesn't n
 
 ### Changing the map dataset in OpenShift
 
-The Docker image for routing-api comes with a limited region of Finland for easier testing.
+- The Docker image for routing-api comes with a limited region of Finland for easier testing.
 
-If you want to use a different dataset, that doesn't come with the image, like the entire Finland dataset, you will need to create a [PersistentVolumeClaim](https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/persistent-volume-claim-v1/), upload the dataset file to it, mount the PersistentVolumeClaim to the routing-api Pod before startup and start with the environment variable `ROUTE_DATA_PATH` in the routing-api Pod set to the mounted path of the dataset file.
+- If you want to use a different dataset, that doesn't come with the image, like the entire Finland dataset, you will need to create a [PersistentVolumeClaim](https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/persistent-volume-claim-v1/), upload the dataset file to it, mount the PersistentVolumeClaim to the routing-api Pod before startup and start with the environment variable `ROUTE_DATA_PATH` in the routing-api Pod set to the mounted path of the dataset file.
+
+- Uploading a file to a PersistentVolume can be done by creating a sort of helper Pod mounted to the PersistentVolume and using the `oc rsync` command to copy the dataset file from your local machine to the mounted path in the helper Pod, thereby copying the file to the PersistentVolume. The helper Pod can then be deleted.
