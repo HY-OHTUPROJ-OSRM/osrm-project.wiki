@@ -38,7 +38,7 @@ oc process -f osrm-project.yaml -p POSTGRES_PASSWORD=<password> | oc apply -f -
 
 Create a Postgres password of your choosing. The password to be chosen doesn't necessarily matter much as the Postgres pod is not exposed to the internet, but you might want to do that at some point for debugging, by creating a Route to the pod.
 
-### Changing the map dataset in OpenShift
+### Changing the route dataset in OpenShift
 
 - The Docker image for routing-api comes with a limited region of Finland for easier testing.
 
