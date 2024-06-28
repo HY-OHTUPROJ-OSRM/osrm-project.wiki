@@ -24,7 +24,7 @@ All routes should begin with the base url where routing-api is currently running
 ```
 ### 2. `/zones/diff`
 
-**Description:** Takes as payload data a json object data, which contains objects added, with geojson data for polygon to be added / modified and another object deleteids, which contains a list of polygon ids to be deleted. if a polygon is modified its id is also sent in deleteids and it will be deleted and replaced on backend.
+**Description:** Takes as payload data a json object data, which contains objects added, with geojson data for polygon to be added / modified and another object `deleted`, which contains a list of polygon ids to be deleted. if a polygon is modified its id is also sent in `deleted` and it will be deleted and replaced on backend.
 
 
 **Method:** `POST`
@@ -50,7 +50,7 @@ data:
     },
     ...
   ],
-  "deleteids": [
+  "deleted": [
     "1",
     "2",
     ...
