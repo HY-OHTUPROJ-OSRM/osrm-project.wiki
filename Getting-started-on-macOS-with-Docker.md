@@ -59,7 +59,7 @@ docker run --platform linux/amd64 \
 git clone https://github.com/HY-OHTUPROJ-OSRM/routing-api.git
 cd routing-api
 
-git checkout dev              # ⚠️ stay on this branch!
+git checkout dev 
 ```
 
 ### 2‑b  Init the OSRM backend submodule & build its image
