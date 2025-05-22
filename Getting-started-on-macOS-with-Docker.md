@@ -155,7 +155,7 @@ Both scripts print the local URL (e.g. `http://localhost:3000` for the API, `htt
 
 | Symptom                               | Quick check                                           | Fix                                                                                                                                                           |
 |---------------------------------------|-------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Port 5432 busy / DB won’t start**   | `sudo lsof -iTCP:5432 -sTCP:LISTEN`                   | Stop the blocking service: <br>• `docker ps --filter "publish=5432"` look for NAMES <br>• `docker stop <NAME>`      |
+| **Port 5432 busy / DB won’t start**   | `sudo lsof -iTCP:5432 -sTCP:LISTEN`                   | Stop the blocking service: <br>• `docker ps --filter "publish=5432"` look for NAMES <br>• `docker rm <NAME>`      |
 | **API can’t connect to database**     | `docker logs postgis` (look for "database system is ready to accept connections") | Verify **DATABASE_HOST / PORT / USER / PASSWORD / DB** in your environment and in `routing-api/startmac.sh`.                                                       |
 | **Front page 404 / blank**            | `tail -f routing-front/logs/*`                        | Check for Webpack / Vite build errors, then rerun front's `./buildmac.sh` and `./startmac.sh`.                                                                        |
 
