@@ -20,6 +20,8 @@ This repository (`osrm-project`) contains mainly documentation and the deploymen
   - Tools and scripts used
   - Values changed from Digiroad to OSM
 
+- [Digiroad route types](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Digiroad-Route-Types)
+
 - [Getting Started](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Getting-Started)
   - Setting up a local development environment
   - [Fail-safe guide for MacOS](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Getting-started-on-macOS-with-Docker)
