@@ -58,7 +58,7 @@ DATABASE_DB=postgres
 DATABASE_USER=postgres
 DATABASE_PASSWORD=pass
 PROFILES_PATH=/usr/local/share/osrm/profiles
-ROUTE_DATA_PATH=./route-data.osm
+ROUTE_DATA_PATH=./map_data/route-data.osm
 ```
 
 - Note that the routing-api repository comes with a small portion of Finland in the `route-data.osm` file. If you need the whole Finland, use [dr2osm](https://github.com/HY-OHTUPROJ-OSRM/dr2osm) and adjust the `ROUTE_DATA_PATH` environment variable. If the default port (3000) doesn't work for you, you can set the port by adding `PORT=<port>` to the `.env` file.
