@@ -103,7 +103,7 @@ CREATE INDEX IF NOT EXISTS sidx_zones_geom ON zones USING GIST(geom);
 PGPASSWORD=$DATABASE_PASSWORD osm2pgsql --slim \
   -H "$DATABASE_HOST" -P "$DATABASE_PORT" \
   -U "$DATABASE_USER" -d "$DATABASE_DB" \
-  "${ROUTE_DATA_PATH:-./route-data.osm}"
+  "${ROUTE_DATA_PATH:-./map_data/route-data.osm}"
 
 PGPASSWORD=$DATABASE_PASSWORD psql -h "$DATABASE_HOST" -p "$DATABASE_PORT" \
   -U "$DATABASE_USER" -d "$DATABASE_DB" -c "$create_sql"
