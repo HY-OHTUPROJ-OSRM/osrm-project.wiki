@@ -125,7 +125,7 @@ PGPASSWORD=$DATABASE_PASSWORD osm2pgsql --slim \
 PGPASSWORD=$DATABASE_PASSWORD psql -h "$DATABASE_HOST" -p "$DATABASE_PORT" \
   -U "$DATABASE_USER" -d "$DATABASE_DB" -c "$create_sql"
 
-osrm-extract   -p "$PROFILES_PATH/car.lua" "$ROUTE_DATA_PATH"
+osrm-extract   -p "./profiles/car.lua" "$ROUTE_DATA_PATH"
 osrm-contract            "${ROUTE_DATA_PATH%.*}.osrm"
 osrm-datastore --disable-shared-memory "${ROUTE_DATA_PATH%.*}.osrm"
 ```
