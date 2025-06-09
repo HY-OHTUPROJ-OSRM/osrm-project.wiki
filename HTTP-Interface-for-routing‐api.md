@@ -219,6 +219,21 @@ Returns vector tiles of the road network which osrm-backend uses for routing. Th
 
 ---
 
+
+### `/nodes/nearest`
+
+**Method:** `GET`
+
+**Description:** Gets the if of the closest node to any given coordinates.
+
+### `/nodes/:id`
+
+**Method:** `GET`
+
+**Description:** Gets the coordinates of any node, by id.
+
+---
+
 ### `/temps`
 
 **Methods:** `GET` and `POST`
@@ -262,33 +277,20 @@ Returns vector tiles of the road network which osrm-backend uses for routing. Th
 
 ---
 
-### `/disconnected_links`
-
-**Method:** `GET`
-
-**Description:** Return
-
-**Example response data:**
-
-```json
-```
-
----
-
-### `/nodes`
-
-**Method:** `GET`
-
-**Description:** Return
-
-**Example response data:**
-
-```json
-```
-
----
-
 ### `/traffic`
+
+**Method:** `GET`
+
+**Description:** Return
+
+**Example response data:**
+
+```json
+```
+
+---
+
+### `/disconnected_links`
 
 **Method:** `GET`
 
