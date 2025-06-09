@@ -37,7 +37,8 @@ Beware of the difference between `effectValue` and `effect_value`, and even bett
         "id": 64,
         "type": "constant",
         "effect_value": 5,
-        "name": "Työmaa"
+        "name": "Työmaa",
+        "source": "digitraffic"
       }
     },
     {
@@ -58,7 +59,8 @@ Beware of the difference between `effectValue` and `effect_value`, and even bett
         "id": 68,
         "type": "roadblock",
         "effect_value": null,
-        "name": "Onnettomuus"
+        "name": "Onnettomuus",
+        "source": null
       }
     },
     ...
