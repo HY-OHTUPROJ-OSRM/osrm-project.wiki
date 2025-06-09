@@ -68,7 +68,6 @@ Beware of the difference between `effectValue` and `effect_value`, and even bett
 }
 ```
 
----
 
 ### `/zones/diff`
 
@@ -114,7 +113,6 @@ Beware of the difference between `effectValue` and `effect_value`, and even bett
 ```
 
 ---
----
 
 ### `/status`
 
@@ -154,7 +152,6 @@ data: {"status":"completed","progress":{"percentage":100,"estimate":"2024-06-28T
 ```
 
 ---
----
 
 ### `/route`
 
@@ -167,7 +164,6 @@ This fetches a route between two points. This route will be affected by the zone
 You can add an "exclude=[id]" attribute to the route call, where the [id] is an id from 1 to 7, defined in the profiles/vehicle_class_config.lua file. Using this tag excludes all routes with height or weight limits below the ones defined for the vehicle in the config file.
 
 ---
----
 
 ### `/tile`
 
@@ -177,7 +173,6 @@ You can add an "exclude=[id]" attribute to the route call, where the [id] is an 
 
 Returns vector tiles of the road network which osrm-backend uses for routing. The speed values of the road segments are affected by requests to `/zones/diff`.
 
----
 ---
 
 ### `/segments`
@@ -223,20 +218,48 @@ Returns vector tiles of the road network which osrm-backend uses for routing. Th
 ```
 
 ---
----
 
 ### `/temps`
 
-**Method:** `GET`
+**Methods:** `GET` and `POST`
 
-**Description:** Return
+**Description:** Return all temporary roads or create one depending on the method.
 
 **Example response data:**
 
 ```json
+[
+  {
+    "id": 21,
+    "type": "iceroad",
+    "name": "Pielisen jäätie",
+    "status": true,
+    "tags": ["pielinen"],
+    "start_node": 302,
+    "end_node": 440,
+    "length": 20,
+    "speed": 50,
+    "description": "",
+    "created_at": "2025-06-09T19:39:24.692Z",
+    "updated_at": "2025-06-09T19:39:24.692Z"
+  },
+  ...
+]
 ```
 
----
+### `/temps/:id`
+
+**Method:** `GET`, `PATCH`, and `DELETE`
+
+**Description:** Either get, update, or delete a temporary road by id.
+
+
+### `/temps/:id/toggle`
+
+**Method:** `POST`
+
+**Description:** Toggles the "status" attribute for the temporary road matching the id. Used to signify if a temporary road is in use.
+
 ---
 
 ### `/disconnected_links`
@@ -251,7 +274,6 @@ Returns vector tiles of the road network which osrm-backend uses for routing. Th
 ```
 
 ---
----
 
 ### `/nodes`
 
@@ -264,7 +286,6 @@ Returns vector tiles of the road network which osrm-backend uses for routing. Th
 ```json
 ```
 
----
 ---
 
 ### `/traffic`
