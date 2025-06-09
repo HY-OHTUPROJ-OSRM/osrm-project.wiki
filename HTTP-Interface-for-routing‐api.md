@@ -99,7 +99,8 @@ Beware of the difference between `effectValue` and `effect_value`, and even bett
          "id": 1,
          "type": "roadblock",
          "name": "Blocked area",
-         "effectValue": 10
+         "effectValue": 10,
+         "source": "digitraffic"
       }
     },
     ...
