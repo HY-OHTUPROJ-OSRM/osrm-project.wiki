@@ -217,3 +217,55 @@ Returns vector tiles of the road network which osrm-backend uses for routing. Th
   ...
 ]
 ```
+
+---
+
+### `/temps`
+
+**Method:** `GET`
+
+**Description:** Return
+
+**Example response data:**
+
+```json
+```
+
+---
+
+### `/disconnected_links`
+
+**Method:** `GET`
+
+**Description:** Return
+
+**Example response data:**
+
+```json
+```
+
+---
+
+### `/nodes`
+
+**Method:** `GET`
+
+**Description:** Return
+
+**Example response data:**
+
+```json
+```
+
+---
+
+### `/traffic`
+
+**Method:** `GET`
+
+**Description:** Return
+
+**Example response data:**
+
+```json
+```
