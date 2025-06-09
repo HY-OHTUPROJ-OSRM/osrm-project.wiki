@@ -277,15 +277,49 @@ Returns vector tiles of the road network which osrm-backend uses for routing. Th
 
 ---
 
-### `/traffic`
+### `/traffic/roadwork`
 
 **Method:** `GET`
 
-**Description:** Return
+**Description:** Return data for all active roadworks in Finland.
 
 **Example response data:**
 
 ```json
+{
+  "id": "GUID50438182",
+  "title": "Tie 148, Porvoo. Tietyö. ",
+  "municipality": "Porvoo",
+  "startTime": "2024-11-03T22:00:00Z",
+  "endTime": "2025-08-31T20:59:59.999Z",
+  "severity": "HIGHEST",
+  "restrictions": [
+    {
+      "type": "INTERMITTENT_SHORT_TERM_STOPS",
+      "name": "Liikenne on pysäytetty ajoittain"
+    },
+    {
+      "type": "SPEED_LIMIT",
+      "name": "Nopeusrajoitus",
+      "value": 50,
+      "unit": "km/h"
+    },
+    {
+      "type": "SPEED_LIMIT_LENGTH",
+      "name": "Matka, jolla nopeusrajoitus voimassa",
+      "value": 600,
+      "unit": "m"
+    }
+  ],
+  "coordinates": [
+    [
+      [25.482277, 60.326868],
+      [25.482285, 60.326674],
+      [25.4823, 60.326302],
+      [25.482302, 60.326021]
+    ]
+  ]
+}
 ```
 
 ---
