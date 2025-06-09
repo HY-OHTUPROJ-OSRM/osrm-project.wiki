@@ -162,7 +162,7 @@ data: {"status":"completed","progress":{"percentage":100,"estimate":"2024-06-28T
 
 This fetches a route between two points. This route will be affected by the zones created by requests to `/zones/diff`.
 
-You can add an "exclude=[id]" attribute to the route call, where [id] is an id between 1-7 defined in the profiles/vehicle_class_config.lua file. Using this tag excludes all routes with height or weight limits below the ones defined for the vehicle in the config file.
+You can add an "exclude=[id]" attribute to the route call, where the [id] is an id between 1-7 defined in the profiles/vehicle_class_config.lua file. Using this tag excludes all routes with height or weight limits below the ones defined for the vehicle in the config file.
 
 ---
 
