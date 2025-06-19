@@ -30,6 +30,12 @@ This repository (`osrm-project`) contains mainly documentation and the deploymen
   - Available routes and their descriptions
   - Request and response data formats
 
+- [DRL](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/drl)
+  - How to build the algorithm
+  - How to test the algorithm
+  - Binary formats for input and output data
+  - How the algorithm works
+
 - [Intersection Algorithm](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Intersection-Algorithm)
   - How to build the algorithm
   - How to test the algorithm
