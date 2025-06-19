@@ -50,6 +50,9 @@ The polygons and routes the user gives are sent to [routing-api](https://github.
 
 The API is the central component of the software. When the user adds, modifies or deletes polygons, it makes the appropriate changes to the PostGIS database and calls `osrm-contract` (a part of osrm-backend) to update traffic data for the affected road segments. When adding or modifying polygons, it finds those segments using the [intersection algorithm](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Intersection-Algorithm). When the front end asks for a route between two points, it forwards the query to `osrm-routed` (the HTTP interface of osrm-backend) and replies with the route data received from it.
 
+### DRL
+DRL is a C++ algorithm designed to identify disconnected road links from Digiroad data. It analyzes the road network to detect nodes that are not properly connected, helping improve routing accuracy. DRL is a component of the routing-api system. See the [wiki page](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/drl) for more info.
+
 ## PostGIS
 
 The routing data in the PostGIS database consists of the output of the command `osm2pgsql --slim` with [route-data.osm](https://github.com/HY-OHTUPROJ-OSRM/routing-api/blob/main/route-data.osm) (converted from Digiroad) as input, with the addition of a `zones` table containing the polygon geometry for polygons. The schema is currently defined in the script [create_database.sh](https://github.com/HY-OHTUPROJ-OSRM/routing-api/blob/main/create_database.sh). The polygon table uses the WGS 84 Web Mercator projection (SRID 3857) matching the Digiroad material.
