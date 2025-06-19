@@ -79,18 +79,18 @@ After all disconnection lines are printed, a double colon `::` is printed once o
 | 9        | distance         | double |
 | 10       | city_code        | int    |
 
-### Time complexity
+## Time complexity
 
-#### Input Reading
+### Input Reading
 - Reading `N` nodes and `W` ways is **O(N + W * M)**, where `M` is the average number of nodes per way.
 
-#### Graph Construction
+### Graph Construction
 - Constructing adjacency sets for each way involves iterating over each node in the ways, so **O(W * M)**.
 
-#### Spatial Binning
+### Spatial Binning
 - Assigning each way to a geographic bin is **O(W * M)** due to averaging node coordinates per way.
 
-#### BFS Connectivity Checks
+### BFS Connectivity Checks
 - For each dead-end node (up to `D`), the program performs BFS searches:
   - Each BFS worst-case explores all nodes in the connected component, **O(N + E)**, where `E` is number of edges.
   - The BFS calls happen inside nested loops iterating over neighboring bins and ways, approximately **O(D * B * W' * BFS)**, where:
@@ -98,12 +98,12 @@ After all disconnection lines are printed, a double colon `::` is printed once o
     - `W'` = average number of ways per bin
     - `BFS` = cost per BFS search (worst case O(N + E))
 
-#### Overall Complexity
+### Overall Complexity
 - The dominant cost lies in the BFS searches combined with binning iterations, roughly:
 O(N + W * M + D * B * W' * (N + E))
 
 - In practice, spatial binning and filtering (e.g., `same_name` flag, excluding ways connected to the last way) reduce `W'` and BFS calls, improving performance.
 
-#### Notes
+### Notes
 - BFS complexity depends heavily on graph connectivity; sparse graphs yield faster BFS.
 - Further optimization can reduce BFS calls or limit search depth.
