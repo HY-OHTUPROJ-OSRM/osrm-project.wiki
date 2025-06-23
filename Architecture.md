@@ -55,8 +55,8 @@ DRL is a C++ algorithm designed to identify disconnected road links from Digiroa
 
 ## PostGIS
 
-The routing data in the PostGIS database consists of the output of the command `osm2pgsql --slim` with [route-data.osm](https://github.com/HY-OHTUPROJ-OSRM/routing-api/blob/main/route-data.osm) (converted from Digiroad) as input, with the addition of a `zones` table containing the polygon geometry for polygons. The schema is currently defined in the script [create_database.sh](https://github.com/HY-OHTUPROJ-OSRM/routing-api/blob/main/create_database.sh). The polygon table uses the WGS 84 Web Mercator projection (SRID 3857) matching the Digiroad material.
+The routing data in the PostGIS database consists of the output of the command `osm2pgsql --slim` with [route-data.osm.pbf](https://github.com/HY-OHTUPROJ-OSRM/routing-api/blob/main/map_data/route-data.osm.pbf) (converted from Digiroad) as input, with the addition of other tables created by the routing-api program. See the [wiki page](https://github.com/HY-OHTUPROJ-OSRM/osrm-project/wiki/Database-structure) for more info.
 
 ## Container structure
 
-Polygonal-Intersections, osrm-backend and the API all run in the same container. PostGIS and routing-front both run in their own containers.
+routing-api, osrm-backend, Polygonal-Intersections, and drl run in the same container. PostGIS and routing-front both run in their own containers.
