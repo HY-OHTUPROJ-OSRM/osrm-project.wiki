@@ -58,8 +58,6 @@ docker run --platform linux/amd64 \
 # still inside ~/ohtu/osrm-demo
 git clone https://github.com/HY-OHTUPROJ-OSRM/routing-api.git
 cd routing-api
-
-git checkout dev 
 ```
 
 ### 2‑b  Init the OSRM backend submodule & build its image
@@ -72,7 +70,7 @@ git submodule update
 
 # build the Debian‑based OSRM image (~v6.0.0)
 docker build -f docker/Dockerfile-debian \
-             -t osrm-backend-debian:v6.0.0 .
+             -t osrm-backend:v6.0.0-debian .
 
 cd ..  # back to routing-api/
 ```
