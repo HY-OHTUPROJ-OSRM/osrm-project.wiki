@@ -1,5 +1,3 @@
-# Database structure
-
 The routing data in the PostGIS database consists of the output of the command osm2pgsql --slim with [route-data.osm.pbf](https://github.com/HY-OHTUPROJ-OSRM/routing-api/blob/main/map_data/route-data.osm.pbf) (converted from Digiroad) as input, with the addition of other tables created by the routing-api program. The schema is defined in the file [createdatabase.js](https://github.com/HY-OHTUPROJ-OSRM/routing-api/blob/main/src/utils/createdatabase.js). The polygon table uses the WGS 84 Web Mercator projection (SRID 3857) matching the Digiroad material.
 
 ## osm2pgsql Tables
