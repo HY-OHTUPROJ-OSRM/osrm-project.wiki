@@ -157,11 +157,13 @@ data: {"status":"completed","progress":{"percentage":100,"estimate":"2024-06-28T
 
 **Method:** `GET`
 
-**Description:** A proxy for the corresponding endpoint in [osrm-backend](https://github.com/Project-OSRM/osrm-backend). See their [documentation](https://github.com/Project-OSRM/osrm-backend/blob/master/docs/http.md#route-service) for reference.
+**Description:** A middleware and a proxy for the corresponding endpoint in [osrm-backend](https://github.com/Project-OSRM/osrm-backend). See their [documentation](https://github.com/Project-OSRM/osrm-backend/blob/master/docs/http.md#route-service) for reference.
 
 This fetches a route between two points. This route will be affected by the zones created by requests to `/zones/diff`.
 
 You can add an "exclude=[id]" attribute to the route call, where the [id] is an id from 1 to 7, defined in the profiles/vehicle_class_config.lua file. Using this tag excludes all routes with height or weight limits below the ones defined for the vehicle in the config file.
+
+The middleware portion of the call handles routing through temporary routes, as those are not included in the OSRM-backend's topology.
 
 ---
 
