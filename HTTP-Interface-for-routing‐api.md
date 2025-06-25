@@ -250,10 +250,17 @@ Returns vector tiles of the road network which osrm-backend uses for routing. Th
     "name": "Pielisen jäätie",
     "status": true,
     "tags": ["pielinen"],
-    "start_node": 302,
-    "end_node": 440,
-    "length": 20,
+    "geom": {
+      "type": "LineString",
+      "coordinates": [
+        [25.1332476, 60.5043091],
+        [25.1332819, 60.5043455]
+      ]
+    },
+    "length": 7.253,
     "speed": 50,
+    "max_weight": 12,
+    "max_height": 3.3,
     "description": "",
     "created_at": "2025-06-09T19:39:24.692Z",
     "updated_at": "2025-06-09T19:39:24.692Z"
