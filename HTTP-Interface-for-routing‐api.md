@@ -329,11 +329,36 @@ Returns vector tiles of the road network which osrm-backend uses for routing. Th
 
 ### `/disconnected_links`
 
-**Method:** `GET`
+**Method:** `POST`
 
-**Description:** Return
+**Parameters:** `minDist`, `maxDist`, `namesAreSame`
+
+**Description:** Return a list of disconnected nodes.
 
 **Example response data:**
 
 ```json
+{
+  "data": [
+    {
+      "id": 1,
+      "temp_road_id": null,
+      "hide_status": false,
+      "startNode": {
+        "id": 1924,
+        "way_name": "(unnamed)",
+        "lat": 60.5043091,
+        "lon": 25.1332476
+      },
+      "endNode": {
+        "id": 488558,
+        "way_name": "(unnamed)",
+        "lat": 60.5043455,
+        "lon": 25.1332819
+      },
+      "distance": 4.4619,
+      "county_name": "Järvenpää"
+    }
+  ]
+}
 ```
